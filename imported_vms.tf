@@ -1,48 +1,6 @@
 # Imported existing VMs from Proxmox node "prox"
 # Import: terraform import proxmox_virtual_environment_vm.<name> prox/<vmid>
 
-resource "proxmox_virtual_environment_vm" "existing_kali" {
-  node_name = "prox"
-  vm_id     = 100
-  name      = "kali"
-
-  cpu {
-    cores   = 5
-    sockets = 2
-    type    = "x86-64-v2-AES"
-  }
-
-  memory {
-    dedicated = 6496
-  }
-
-  scsi_hardware = "virtio-scsi-single"
-  bios          = "seabios"
-  boot_order    = ["scsi0", "net0"]
-
-  disk {
-    interface    = "scsi0"
-    datastore_id = "data"
-    size         = 80
-    iothread     = true
-  }
-
-  network_device {
-    bridge   = "vmbr0"
-    firewall = true
-  }
-
-  operating_system {
-    type = "l26"
-  }
-
-  lifecycle {
-    ignore_changes = [
-      disk, network_device, initialization, tags, keyboard_layout,
-    ]
-  }
-}
-
 resource "proxmox_virtual_environment_vm" "existing_fedora43" {
   node_name = "prox"
   vm_id     = 101

@@ -64,6 +64,44 @@ resource "proxmox_virtual_environment_vm" "vm" {
       domain  = var.vm_searchdomain
       servers = var.vm_nameserver_list
     }
+
+  }
+
+  operating_system {
+    type = "l26"
+  }
+}
+
+resource "proxmox_virtual_environment_vm" "kali" {
+  count     = var.deploy_kali ? 1 : 0
+  node_name = var.target_node
+  name      = "kali"
+
+  clone {
+    vm_id = 100
+    full  = false
+  }
+
+  # agent disabled - qemu-guest-agent not installed in Kali template
+
+  cpu {
+    cores   = 5
+    sockets = 2
+  }
+
+  memory {
+    dedicated = 6496
+  }
+
+  disk {
+    interface    = "scsi0"
+    datastore_id = "data"
+    size         = 180
+    iothread     = true
+  }
+
+  network_device {
+    bridge = "vmbr0"
   }
 
   operating_system {

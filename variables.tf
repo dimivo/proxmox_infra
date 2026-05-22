@@ -37,6 +37,12 @@ variable "pm_tls_insecure" {
 }
 
 # VM Configuration
+variable "deploy_kali" {
+  description = "Set to true to deploy a Kali VM cloned from template 100"
+  type        = bool
+  default     = false
+}
+
 variable "vm_count" {
   description = "Number of VMs to create"
   type        = number
